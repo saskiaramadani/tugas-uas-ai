@@ -1,0 +1,770 @@
+/* ==========================================================================
+   Design System & Premium Aesthetics: ScholarSim
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-dark: #0a0c16;
+  --bg-card: rgba(22, 26, 47, 0.55);
+  --bg-card-hover: rgba(28, 33, 60, 0.65);
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --secondary: #a855f7;
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --primary-glow: rgba(99, 102, 241, 0.25);
+  
+  --success: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.2);
+  --success-border: rgba(16, 185, 129, 0.35);
+  --success-bg: rgba(16, 185, 129, 0.08);
+
+  --error: #f43f5e;
+  --error-glow: rgba(244, 63, 94, 0.2);
+  --error-border: rgba(244, 63, 94, 0.35);
+  --error-bg: rgba(244, 63, 94, 0.08);
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-glass: rgba(255, 255, 255, 0.07);
+  --border-focus: rgba(99, 102, 241, 0.45);
+  
+  /* Layout Options */
+  --border-radius-lg: 24px;
+  --border-radius-md: 16px;
+  --border-radius-sm: 12px;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease-out;
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 2rem 1rem;
+}
+
+/* Ambient Glow Effects in Background */
+.ambient-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(130px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.glow-primary {
+  background: radial-gradient(circle, var(--primary) 0%, rgba(99, 102, 241, 0) 70%);
+  top: -10%;
+  left: -10%;
+}
+
+.glow-secondary {
+  background: radial-gradient(circle, var(--secondary) 0%, rgba(168, 85, 247, 0) 70%);
+  bottom: -10%;
+  right: -10%;
+}
+
+/* Layout Wrapper */
+.app-container {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  z-index: 1;
+}
+
+/* Header Styles */
+.app-header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.logo-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  border: 1px solid var(--border-glass);
+  margin-bottom: 1rem;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.app-logo-icon {
+  color: var(--primary-light);
+  font-size: 1.15rem;
+}
+
+.logo-text {
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, #a855f7, #6366f1);
+  background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.main-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  background-clip: text;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 90%;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* Glassmorphism Main Card */
+.simulator-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--border-radius-lg);
+  padding: 2.5rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: var(--transition-smooth);
+}
+
+.simulator-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Form Styles */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.input-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.label-icon {
+  color: var(--primary-light);
+  font-size: 0.95rem;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--border-radius-sm);
+  background: rgba(10, 12, 22, 0.6);
+  border: 1px solid var(--border-glass);
+  transition: var(--transition-smooth);
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+  background: rgba(10, 12, 22, 0.85);
+}
+
+.input-wrapper input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  padding: 0.95rem 1.15rem;
+  font-size: 1.05rem;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.input-wrapper input::placeholder {
+  color: #4b5563;
+  font-weight: 400;
+}
+
+/* Chrome, Safari, Edge, Opera: Remove spin button */
+.input-wrapper input::-webkit-outer-spin-button,
+.input-wrapper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox: Remove spin button */
+.input-wrapper input[type=number] {
+ appearance: textfield;
+-moz-appearance: textfield;
+}
+
+.input-addon {
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0.95rem 1.25rem;
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+  pointer-events: none;
+}
+
+.input-addon-left {
+  background: rgba(255, 255, 255, 0.04);
+  border-right: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+  pointer-events: none;
+}
+
+.helper-text {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+.helper-text-formatted {
+  color: var(--primary-light);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: -0.25rem;
+  margin-bottom: 0.25rem;
+  transition: var(--transition-fast);
+  display: block;
+}
+
+/* Premium Primary Button */
+.btn-primary {
+  width: 100%;
+  background: var(--primary-gradient);
+  color: #ffffff;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 1.1rem;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: 0.6s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+  filter: brightness(1.08);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.3);
+}
+
+.btn-icon {
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-primary:hover .btn-icon {
+  transform: translateX(4px);
+}
+
+/* Result Section & Dynamic Styles */
+.result-section {
+  width: 100%;
+  transition: var(--transition-smooth);
+}
+
+.result-section.hidden {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.result-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--border-radius-md);
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: var(--transition-smooth);
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.result-status-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.result-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.result-text-area {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: var(--transition-smooth);
+}
+
+/* --- Dynamic Result Colors (Applied by JS) --- */
+
+/* Eligible State (Lolos Beasiswa) */
+.result-card.success {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  box-shadow: 0 10px 30px var(--success-glow);
+}
+
+.result-card.success .result-status-icon-wrapper {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+.result-card.success .result-text-area {
+  color: var(--success);
+}
+
+/* Ineligible State (Tidak Lolos Beasiswa) */
+.result-card.error {
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  box-shadow: 0 10px 30px var(--error-glow);
+}
+
+.result-card.error .result-status-icon-wrapper {
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--error);
+}
+
+.result-card.error .result-text-area {
+  color: var(--error);
+}
+
+/* Form Error Validation Banner style (if required) */
+.validation-shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+/* Telegram Button */
+.btn-telegram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--border-radius-sm);
+  background: linear-gradient(135deg, #229ED9 0%, #1a86c7 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(34, 158, 217, 0.45);
+  transition: var(--transition-smooth);
+  width: 100%;
+  justify-content: center;
+  letter-spacing: 0.3px;
+}
+
+.btn-telegram:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(34, 158, 217, 0.6);
+  filter: brightness(1.08);
+  background: linear-gradient(135deg, #33aadd 0%, #229ED9 100%);
+}
+
+.btn-telegram:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 10px rgba(34, 158, 217, 0.3);
+}
+
+.btn-telegram i {
+  font-size: 1.1rem;
+}
+
+/* Countdown redirect text */
+.redirect-countdown {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  margin-top: 0.5rem;
+  font-style: italic;
+  animation: pulse-opacity 1s ease-in-out infinite;
+}
+
+@keyframes pulse-opacity {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Decision details text */
+.decision-details {
+  font-size: 0.88rem;
+  font-weight: 300;
+  margin-top: 0.45rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.decision-details strong {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Footer Section */
+.app-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 300;
+  margin-top: 1rem;
+  letter-spacing: 0.2px;
+}
+
+/* Keyframes Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .simulator-card {
+    padding: 1.5rem;
+  }
+  
+  .main-title {
+    font-size: 1.85rem;
+  }
+  
+  .result-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+  }
+  
+  .result-status-icon-wrapper {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* ============================================================
+   WELCOME OVERLAY — Selamat Datang di Telegram
+   ============================================================ */
+
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(5, 7, 15, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 1.5rem;
+}
+
+.welcome-overlay.overlay-visible {
+  opacity: 1;
+}
+
+.welcome-overlay.overlay-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Card inti overlay */
+.welcome-box {
+  background: rgba(22, 26, 47, 0.95);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 28px;
+  padding: 2.5rem 2rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow:
+    0 0 60px rgba(99, 102, 241, 0.2),
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translateY(30px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.overlay-visible .welcome-box {
+  transform: translateY(0) scale(1);
+}
+
+/* Dekorasi bintang melayang */
+.welcome-stars {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  font-size: 1.1rem;
+  animation: floatStar 4s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.s1 { top: 10%; left: 8%;  animation-delay: 0s;    animation-duration: 3.5s; }
+.s2 { top: 15%; right: 10%; animation-delay: 0.6s; animation-duration: 4.2s; }
+.s3 { bottom: 20%; left: 15%; animation-delay: 1.2s; animation-duration: 3.8s; }
+.s4 { bottom: 15%; right: 8%; animation-delay: 0.3s; animation-duration: 4.5s; }
+.s5 { top: 40%; left: 5%;  animation-delay: 1.8s;  animation-duration: 3.2s; }
+
+@keyframes floatStar {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+  50%       { transform: translateY(-12px) rotate(15deg); opacity: 1; }
+}
+
+/* Ikon Telegram besar beranimasi */
+.welcome-telegram-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #229ED9, #1a86c7);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.4rem;
+  color: white;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 0 35px rgba(34, 158, 217, 0.5);
+  animation: bounceTelegram 1.2s cubic-bezier(0.28, 0.84, 0.42, 1) 1;
+}
+
+@keyframes bounceTelegram {
+  0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+  50%  { transform: scale(1.18) rotate(6deg); }
+  75%  { transform: scale(0.94) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Judul sambutan */
+.welcome-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  background-clip: text;
+-webkit-background-clip: text;
+  margin-bottom: 0.2rem;
+}
+
+.welcome-subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.welcome-subtitle strong {
+  color: #229ED9;
+  font-weight: 700;
+}
+
+.welcome-desc {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.65;
+  margin-bottom: 1.4rem;
+}
+
+/* Teks highlight hijau di dalam deskripsi */
+.welcome-highlight {
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* Progress bar redirect */
+.welcome-progress-track {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 100px;
+  height: 5px;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+
+.welcome-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #229ED9, #6366f1);
+  border-radius: 100px;
+  transition: width 2s linear;
+  box-shadow: 0 0 10px rgba(34, 158, 217, 0.6);
+}
+
+.welcome-redirect-note {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 1.4rem;
+  font-style: italic;
+}
+
+#overlay-countdown {
+  font-weight: 700;
+  color: #229ED9;
+  font-style: normal;
+}
+
+/* Tombol buka Telegram di dalam overlay */
+.btn-telegram-overlay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--border-radius-sm);
+  background: linear-gradient(135deg, #229ED9 0%, #1a86c7 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(34, 158, 217, 0.4);
+  transition: var(--transition-smooth);
+  letter-spacing: 0.2px;
+}
+
+.btn-telegram-overlay:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(34, 158, 217, 0.6);
+  filter: brightness(1.1);
+}
+
+/* Responsive overlay */
+@media (max-width: 480px) {
+  .welcome-box {
+    padding: 2rem 1.25rem 1.5rem;
+    border-radius: 20px;
+  }
+  .welcome-title {
+    font-size: 1.55rem;
+  }
+  .welcome-telegram-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 2rem;
+  }
+}

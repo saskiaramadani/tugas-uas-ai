@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Kelayakan Beasiswa | Kalkulator Premium</title>
+  <meta name="description" content="Kalkulator Simulasi Kelayakan Beasiswa berdasarkan IPK dan Pendapatan Orang Tua dengan visualisasi modern.">
+  
+  <!-- Google Fonts (Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Effects in Background -->
+  <div class="ambient-glow glow-primary"></div>
+  <div class="ambient-glow glow-secondary"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <i class="fa-solid fa-graduation-cap app-logo-icon"></i>
+        <span class="logo-text">ScholarSim</span>
+      </div>
+      <h1 class="main-title">Kalkulator Simulasi Beasiswa</h1>
+      <p class="subtitle">Cek kelayakan pendaftaran beasiswa Anda secara instan menggunakan data IPK dan Pendapatan Orang Tua.</p>
+    </header>
+
+    <!-- Main Card -->
+    <main class="simulator-card">
+      <form id="beasiswa-form" onsubmit="event.preventDefault();">
+        
+        <!-- Input IPK -->
+        <div class="input-group">
+          <label for="ipk-input" class="input-label">
+            <i class="fa-solid fa-chart-line label-icon"></i>
+            Indeks Prestasi Kumulatif (IPK)
+          </label>
+          <div class="input-wrapper">
+            <input 
+              type="number" 
+              id="ipk-input" 
+              placeholder="Contoh: 3.40" 
+              step="0.01" 
+              min="0.00" 
+              max="4.00" 
+              required
+            >
+            <span class="input-addon">GPA</span>
+          </div>
+          <span class="helper-text">Masukkan nilai IPK Anda saat ini (Skala 0.00 - 4.00)</span>
+        </div>
+
+        <!-- Input Pendapatan -->
+        <div class="input-group">
+          <label for="pendapatan-input" class="input-label">
+            <i class="fa-solid fa-wallet label-icon"></i>
+            Pendapatan Orang Tua (Per Bulan)
+          </label>
+          <div class="input-wrapper">
+            <span class="input-addon-left">Rp</span>
+            <input 
+              type="number" 
+              id="pendapatan-input" 
+              placeholder="Contoh: 2500000" 
+              min="0" 
+              required
+            >
+          </div>
+          <span id="pendapatan-formatted" class="helper-text-formatted">Format Rupiah: Rp 0</span>
+          <span class="helper-text">Masukkan total pendapatan kotor gabungan orang tua per bulan</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="button" id="btn-cek" class="btn-primary">
+          <span class="btn-text">Cek Status Kelayakan</span>
+          <i class="fa-solid fa-arrow-right btn-icon"></i>
+        </button>
+
+      </form>
+    </main>
+
+    <!-- Result Box Area -->
+    <section id="result-section" class="result-section hidden">
+      <div class="result-card" id="result-card">
+        <div class="result-status-icon-wrapper" id="result-icon-wrapper">
+          <!-- Icon will be inserted dynamically by JS -->
+          <i class="fa-solid fa-circle-question" id="result-icon"></i>
+        </div>
+        <div class="result-details">
+          <h2 class="result-title" id="result-title">Hasil Keputusan</h2>
+          <div id="hasil-keputusan" class="result-text-area">
+            Silakan masukkan data Anda dan tekan tombol cek kelayakan.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 ScholarSim. All rights reserved. Membantu mahasiswa meraih mimpi akademis.</p>
+    </footer>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
